@@ -1,0 +1,27 @@
+.footer {
+    background-color: 	#74745a;
+    bottom: 0;
+}
+
+
+.active-route {
+    border:2px solid #ded6fb;
+    border-radius: 10px;
+    outline: none;
+}
+
+.nav-item a {
+    color: #9f8cfa ;
+}
+
+.active-route, .navbar-brand {
+    color: #ded6fb !important;
+}
+
+.justify-content-right{
+    justify-content: flex-end;
+}
+
+.text-shadow {
+    text-shadow: 2px 2px 4px #000000;
+}

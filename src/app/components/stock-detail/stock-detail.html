@@ -1,0 +1,16 @@
+<div class="row p-2 box-size">
+    <div class=" h3">
+        {{ ticker() }}
+    </div>
+    <div class="h5 text-muted">
+        {{ name() }}
+    </div>
+    <div class="">
+        {{ exchange() }}
+    </div>
+     @if(date()){
+        <div>
+            {{ date() }}
+        </div>
+    }
+</div>

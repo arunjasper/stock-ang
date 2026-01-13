@@ -1,0 +1,127 @@
+<div class="container">
+  <div class="row px-4 px-sm-0">
+    <div class='col mt-4 text-muted'>
+      <h3>My Portfolio</h3>
+    </div>
+  </div>
+  @if (isPortfolioEmpty;) {
+  <div>
+    <div class="row px-4 px-sm-0">
+      <div class="col text-center alert bg-msg border" role="alert">
+        Currently you don't have any stock
+      </div>
+    </div>
+  </div>
+  }
+  @else {
+  <div>
+    @if (isLoading) {
+    <div class="is-loading spinner" layout="row" layout-align="center center">
+    </div>
+    }
+    @else {
+    @for (item of portfolioEntityList; track item.ticker; let i = $index) {
+    <div class="row">
+      <div class="col box-border">
+        <div class="card mb-3 box-border">
+          <div class="card-header">
+            <h5>
+            <strong> {{ item.ticker }} - </strong> <span class="text-muted"> {{item.name}} </span>
+            </h5>
+          </div>
+          <div class="card-body portfolio-font">
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <div class="row">
+                  <div class="col">
+                    Quantity:
+                  </div>
+                  <div class="col align-end">
+                    {{ item.qty | number }}
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col">
+                    Avg. Cost / Share:
+                  </div>
+                  <div class="col align-end">
+                    {{ item.avgCost | number:'1.2-2'}}
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col ">
+                    Total Cost:
+                  </div>
+                  <div class="col align-end">
+                    {{ item.totalCost | number:'1.2-2'}}
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="row">
+                  <div class="col">
+                    Change:
+                  </div>
+                  <div class="col align-end">
+                    <span [ngClass]="item.isChangePos? 'positive': 'negative'">
+                      <label [ngClass]="item.isChangePos? 'triangle-up': 'triangle-down'"></label>
+                      {{ item.change | number:'1.2-2' }}
+                    </span>
+                    @if (!item.isChangePos && !item.isChangeNeg) {
+                    <span>
+                      {{ item.change | number:'1.2-2'}}
+                    </span>
+                    }
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col">
+                    Current Price:
+                  </div>
+                  <div class="col align-end">
+                    <span [ngClass]="item.isChangePos? 'positive': 'negative'">
+                      <label [ngClass]="item.isChangePos? 'triangle-up': 'triangle-down'"></label>
+                      {{ item.last | number:'1.2-2' }}
+                    </span>
+                    @if (!item.isChangePos && !item.isChangeNeg) {
+                    <span>
+                      {{ item.last | number:'1.2-2'}}
+                    </span>
+                    }
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col ">
+                    Market Value:
+                  </div>
+                  <div class="col align-end">
+                    <span [ngClass]="item.isChangePos? 'positive': 'negative'">
+                      <label [ngClass]="item.isChangePos? 'triangle-up': 'triangle-down'"></label>
+                      {{ item.marketVal | number:'1.2-2' }}
+                    </span>
+                    @if (!item.isChangePos && !item.isChangeNeg) {
+                    <span>
+                      {{ item.marketVal | number:'1.2-2' }}
+                    </span>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card-footer text-muted">
+            <div class="d-flex flex-row-reverse">
+              <app-trade (itemBuyEvent)="updateData($event)" [tickerCurrentPriceDetails]="tickerCurrentPriceList[i]"
+                [idx]="i" [isBuy]="false"></app-trade>
+              <app-trade (itemBuyEvent)="updateData($event)" [tickerCurrentPriceDetails]="tickerCurrentPriceList[i]"
+                [idx]="i" [isBuy]="true" [buttonPortfolio]="true"></app-trade>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    }
+  </div>
+  }
+</div>

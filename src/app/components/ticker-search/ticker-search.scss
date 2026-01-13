@@ -1,0 +1,21 @@
+.form-container input:focus {
+    outline: none;
+}
+
+.search-container {
+    // border:2px solid #714ef9;
+    border-radius: 20px;
+    background-color: white;
+}
+
+.search-container button i {
+    color: #714ef9;
+}
+
+.search-input {
+    border: none;
+    border-radius: 20px;
+    padding: 5px;
+    width: 85%;
+    height: 100%;
+}

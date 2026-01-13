@@ -1,0 +1,24 @@
+{
+    "price": {
+        "results": {
+            "ticker": "TSLA",
+            "timestamp": "2026-01-02T21:00:00+00:00",
+            "lastSaleTimestamp": null,
+            "quoteTimestamp": null,
+            "open": 457.8,
+            "high": 458.34,
+            "low": 435.3,
+            "mid": null,
+            "tngoLast": 438.07,
+            "last": null,
+            "lastSize": null,
+            "bidSize": null,
+            "bidPrice": null,
+            "askPrice": null,
+            "askSize": null,
+            "volume": 85535406,
+            "prevClose": 449.72
+        },
+        "success": true
+    }
+}

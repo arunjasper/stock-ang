@@ -1,0 +1,47 @@
+{
+    "ticker_search_results": {
+        "results": [
+            {
+                "name": "Tesla Inc",
+                "ticker": "TSLA"
+            },
+            {
+                "name": "TRANSAMERICA SMALL CAP VALUE A",
+                "ticker": "TSLAX"
+            },
+            {
+                "name": "AXS TSLA BULL DAILY ETF ",
+                "ticker": "TSLU"
+            },
+            {
+                "name": "Azoria TSLA Convexity ETF",
+                "ticker": "TSLV"
+            },
+            {
+                "name": "Roundhill TSLA WeeklyPay ETF",
+                "ticker": "TSW"
+            },
+            {
+                "name": "STKd 100 UBER & 100 TSLA ETF",
+                "ticker": "ZIPP"
+            },
+            {
+                "name": "REX TSLA Growth & Income ETF",
+                "ticker": "TSII"
+            },
+            {
+                "name": "Tradr 2X Short TSLA Daily ETF",
+                "ticker": "TSLQ"
+            },
+            {
+                "name": "BATTLESHARES(TM) TSLA VS F ETF ",
+                "ticker": "ELON"
+            },
+            {
+                "name": "TRADR 1.5X LONG TSLA WEEKLY ETF ",
+                "ticker": "TSLW"
+            }
+        ],
+        "total": 10
+    }
+}

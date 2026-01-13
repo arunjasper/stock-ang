@@ -1,0 +1,21 @@
+.view-port {
+    overflow-y: auto;
+    min-height: calc(100vh - 300px);
+}
+
+.view-port-sm {
+    overflow-y: auto;
+    min-height: calc(100vh - 500px);
+}
+
+.place-holder {
+    text-align: center;
+    font-size: larger;
+    font-weight: bolder;
+    margin-top: 2rem;
+    color: #888;
+}
+
+.port-margin{
+    margin-top: 5vh;
+}

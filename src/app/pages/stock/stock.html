@@ -1,0 +1,50 @@
+<!--
+<div>
+    <div>
+        <app-ticker-details />
+    </div>
+    <div>
+        <app-summary />
+    </div>
+    <div>
+        <app-stock-chart />
+    </div>
+    <div>
+        <app-news />
+    </div>
+</div>
+-->
+@let tickerCurrentPriceDetails = store.tickerCurrentPriceDetails();
+@let tickerSummary = store.tickerSummary();
+@if(tickerCurrentPriceDetails && tickerSummary) {
+<div>
+    <div>
+        @defer (when store.selectedTicker()) {
+        <app-overview />
+        }  @loading (after 500ms) {
+        <div class="place-holder">Still loading...</div>
+        }
+    </div>
+    <div class="view-port" #summarySection>
+        @defer (when store.selectedTicker()) {
+        <app-summary />
+        }  @loading (after 500ms) {
+        <div class="place-holder">Still loading...</div>
+        }
+    </div>
+    <div class="view-port-sm port-margin" #chartSection>
+        @defer (on viewport(chartSection)) {
+        <app-stock-chart />
+        }  @loading (after 500ms) {
+        <div class="place-holder">Still loading...</div>
+        }
+    </div>
+    <div class="view-port port-margin" #newsSection>
+        @defer (on viewport(newsSection)) {
+        <app-news />
+        } @loading (after 500ms) {
+        <div class="place-holder">Still loading...</div>
+        }
+    </div>
+</div>
+}

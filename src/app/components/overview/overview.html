@@ -1,0 +1,52 @@
+@let tickerCurrentPriceDetails = store.tickerCurrentPriceDetails();
+@let tickerSummary = store.tickerSummary();
+@if (isError) {
+<div>
+    <div class="container">
+        <div class="row px-4 px-md-0">
+            <div class="col text-center alert alert-danger mt-5" role="alert">
+                No results found. Please enter valid Ticker
+            </div>
+        </div>
+    </div>
+</div>
+} @else if(tickerCurrentPriceDetails && tickerSummary) {
+<div class="container mt-3 box-border p-3">
+    <div class="row">
+        <div class="col">
+            <stock-detail [name]="tickerSummary?.name" [ticker]="tickerSummary?.ticker"
+                [exchange]="tickerSummary?.exchangeCode"
+                [date]="tickerCurrentPriceDetails?.currDate | date:'y-MM-dd HH:mm:ss' : 'PST' " />
+        </div>
+        <div class="col" [ngClass]="isPositive ? 'positive': 'negative'">
+            <stock-price [last]="tickerCurrentPriceDetails.tngoLast" [change]="tickerCurrentPriceDetails.change"
+                [perChange]="tickerCurrentPriceDetails.perChange" />
+        </div>
+        <div class="col align-end">
+            <app-trade [tickerSummary]="tickerSummary" [tickerCurrentPriceDetails]="tickerCurrentPriceDetails"
+                [isBuy]="true" [buttonPortfolio]="false"></app-trade>
+            <div>
+                <button class='btn btn-warning btn-fixed' (click)="addToWatchList()">Add to WatchList</button>
+            </div>
+
+        </div>
+    </div>
+    <div class="row text-center pt-2">
+        <div class="col">
+            @if (tickerCurrentPriceDetails?.isMarketOpen) {
+            <div class="bg-success text-white p-1 box-border">
+                <span class="market-open"> Market is Open </span>
+            </div>
+            } @else {
+            <span class="bg-warning p-1 box-border">
+                Market closed on {{ tickerCurrentPriceDetails?.dataDate | date:'y-MM-dd HH:mm:ss':'PST' }}
+            </span>
+            }
+        </div>
+    </div>
+</div>
+
+
+
+
+}

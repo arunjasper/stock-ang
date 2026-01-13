@@ -1,0 +1,62 @@
+<div class="col">
+    @if (isBuy()) {
+    <div>
+        @if (buttonPortfolio()) {
+        <div>
+            <button class='btn btn-success btn-sm px-3 m-1 border' (click)="open(content)">Buy</button>
+        </div>
+        } @else {
+        <button class='btn btn-success btn-fixed' (click)="open(content)">Add to Portfolio</button>
+        }
+    </div>
+    } @else {
+    <button class='btn btn-danger btn-sm px-3 m-1 border' (click)="open(content)">Sell</button>
+    }
+</div>
+<ng-template #content let-c="close" let-d="dismiss">
+    <div class="modal-header align-end">
+        <div class="modal-title" id="">
+            <h5> {{ tickerCurrentPriceDetails().ticker }} </h5>
+        </div>
+            <div class="col">
+        <button type="button" class="close align-end" aria-label="Close" (click)="d('Cross click')">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="container">
+            <div class="row">
+                <div class="col">
+                    <div>
+                        Current Price: {{ tickerCurrentPriceDetails().last || tickerCurrentPriceDetails().tngoLast }}
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <label for="inputQty" class="col-sm-auto col-form-label">Quantity</label>
+                <div class="">
+                    <input [(ngModel)]="qty"  (ngModelChange)="onKey()" type="number" class="form-control" id="inputQty" value=0>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="col d-flex">
+            <div class="mr-auto p-2">
+                Total: {{ total() }}
+            </div>
+            <div class="">
+                @if (isBuy()) {
+                <div>
+                    <button class='btn btn-success' (click)="buy()" (click)="c('buy click')"
+                        [disabled]="isDisabled">Buy</button>
+                </div>
+                } @else {
+                <button class='btn btn-success' (click)="sell()" (click)="c('buy click')"
+                    [disabled]="isDisabled">Sell</button>
+                }
+            </div>
+        </div>
+    </div>
+</ng-template>

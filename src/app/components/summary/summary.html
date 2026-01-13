@@ -1,0 +1,119 @@
+<div class="container">
+    <h3 class="text-center text-muted mt-4">Company Summary</h3>
+    @let tickerSummary = store.tickerSummary();
+    @let tickerCurrentPriceDetails = store.tickerCurrentPriceDetails();
+    @if(tickerSummary && tickerCurrentPriceDetails) {
+    <div class="row box-border p-2">
+        <div class="col-12 col-lg-6">
+            <div class="row no-gutters p-2 py-5">
+                <div class="col d-flex justify-content-left">
+                    <table class="">
+                        <tbody>
+                            <tr>
+                                <td>High Price:</td>
+                                <td class="bold">{{ tickerCurrentPriceDetails.high }}</td>
+                            </tr>
+                            <tr>
+                                <td>Low Price:</td>
+                                <td class="bold">{{ tickerCurrentPriceDetails.low }}</td>
+                            </tr>
+                            <tr>
+                                <td>Open Price:</td>
+                                <td class="bold"> {{ tickerCurrentPriceDetails.open }}</td>
+                            </tr>
+                            <tr>
+                                <td>Prev. Close: </td>
+                                <td class="bold">{{ tickerCurrentPriceDetails.prevClose }}</td>
+                            </tr>
+                            <tr>
+                                <td>Volume: </td>
+                                <td class="bold">{{ tickerCurrentPriceDetails.volume }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col d-flex justify-content-center">
+                    @if (tickerCurrentPriceDetails.isMarketOpen) {
+                    <table class="">
+                        <tbody>
+                            <tr>
+                                <td>Mid Price:</td>
+                                @if (tickerCurrentPriceDetails.mid) {
+                                <div>
+                                    <td>{{ tickerCurrentPriceDetails.mid }}</td>
+                                </div>
+                                } @else {
+                                <td>-</td>
+                                }
+                            </tr>
+                            <tr>
+                                <td>Ask Price:</td>
+                                @if (tickerCurrentPriceDetails.askPrice) {
+                                <div>
+                                    <td>{{ tickerCurrentPriceDetails.askPrice}}</td>
+                                </div>
+                                } @else {
+                                <td>-</td>
+                                }
+                            </tr>
+                            <tr>
+                                <td>Ask Size:</td>
+                                @if (tickerCurrentPriceDetails.askSize) {
+                                <div>
+                                    <td>{{ tickerCurrentPriceDetails.askSize }}</td>
+                                </div>
+                                } @else {
+                                <td>-</td>
+                                }
+                            </tr>
+                            <tr>
+                                <td>Bid Price:</td>
+                                @if (tickerCurrentPriceDetails.bidPrice) {
+                                <div>
+                                    <td>{{ tickerCurrentPriceDetails.bidPrice }}</td>
+                                </div>
+                                } @else {
+                                <td>-</td>
+                                }
+                            </tr>
+                            <tr>
+                                <td>Bid Size:</td>
+                                @if (tickerCurrentPriceDetails.bidSize) {
+                                <div>
+                                    <td>{{ tickerCurrentPriceDetails.bidSize }}</td>
+                                </div>
+                                } @else {
+                                <td>-</td>
+                                }
+                            </tr>
+                        </tbody>
+                    </table>
+                    }
+                </div>
+            </div>
+            <div class="row p-2">
+                <div class='col col d-flex justify-content-center'>
+                    <h4>
+                        Company's Description
+                    </h4>
+                </div>
+            </div>
+            <div class="row py-2">
+                <div class="col">
+                    Start Date: {{ tickerSummary.startDate }}
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    {{ tickerSummary.description }}
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-lg-6 ">
+            <highcharts-chart [constructorType]="HighchartsDaily" [options]="chartOptionsDaily"
+                [constructorType]="'stockChart'" [(update)]="updateFlag" 
+                class="chart-container "></highcharts-chart>
+        </div>
+    </div>
+    }
+</div>

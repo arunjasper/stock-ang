@@ -1,0 +1,24 @@
+.pointer {
+  cursor: pointer;
+}
+
+.bg-blue {
+  background-color: rgb(239, 239, 238);
+  //  background-image: linear-gradient(rgb(243, 244, 239), rgb(245, 246, 241), rgb(221, 221, 214));
+}
+
+.price {
+  display: inline-block;
+  width: 120px;
+  color: #000;
+}
+
+.bold {
+  font-weight: 800;
+  font-size: larger;
+}
+
+.close{
+  border-radius: 50px;
+  margin-left: -20px;
+}

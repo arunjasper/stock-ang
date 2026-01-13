@@ -1,0 +1,20 @@
+<div class=" p-2 box-size ">
+    <div class="row align-items-center">
+        <div class="col pr-0 fw-600">
+            <span>
+                <label [ngClass]="positive()? 'triangle-up': 'triangle-down'"></label>
+                {{ last() }}
+            </span>
+        </div>
+        <div class="col  ">
+            <div class="mb-3 ">
+                <label [ngClass]="positive()? 'triangle-up': 'triangle-down'"></label>
+                {{ change() }}
+            </div>
+            <div class="mt-3">
+                <label [ngClass]="positive()? 'triangle-up': 'triangle-down'"></label>
+                {{ perChange() }} &#37;
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+<div class="container">
+  <div class="row px-4 px-sm-0">
+    <div class='col mt-4 text-muted'>
+      <h3>My Watch List</h3>
+    </div>
+  </div>
+  @if (isWatchListEmpty) {
+  <div>
+    <div class="row px-4 px-sm-0">
+      <div class="col text-center alert bg-msg" role="alert">
+        Currently you don't have any stock in your watchList
+      </div>
+    </div>
+  </div>
+  }
+  @else {
+  <div>
+    @if (isLoading) {
+    <div class="is-loading spinner" layout="row" layout-align="center center">
+      <mat-spinner mode="indeterminate" diameter="60"></mat-spinner>
+    </div>
+    }
+    @else {
+    @for (item of watchEntityList; track item.ticker; let i = $index) {
+    <div class="row">
+      <div class="col-12 pointer m-3 p-3 box-border  bg-blue" [routerLink]="['/details', item.ticker]">
+        <div class="row  align-end">
+          <div class="col-11 align-left">
+            <h5>
+              <strong> {{ item.ticker }} - </strong> <span class="text-muted"> {{item.name}} </span>
+            </h5>
+          </div>
+
+          <div class="col-1 ">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"
+              (click)="removeFromWatchList(item.ticker, $event)">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+          <hr>
+        </div>
+        <div class="px-4 row">
+          <div class="col" [ngClass]="item.isChangePos ? 'positive': 'negative'">
+            <stock-price [last]="item.last" [change]="item.change" [perChange]="item.perChange" />
+          </div>
+          <div class="col align-items-center">
+            <div>
+              <span> Open :</span> {{ item.open }}
+            </div>
+            <div>
+              <span> High :</span> {{ item.high }}
+            </div>
+            <div>
+              <span> Low :</span> {{ item.low }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    }
+    }
+  </div>
+  }
+</div>
